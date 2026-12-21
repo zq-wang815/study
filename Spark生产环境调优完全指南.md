@@ -913,7 +913,7 @@ spark.sql.files.maxPartitionNum=2000
 **经验公式：**
 
 ```
-推荐 Shuffle 分区数 = 总 Executor Core 数 × 2 到 3 倍
+推荐 Shuffle 分区数 = 当前任务分配的 Executor Core 数 × 2 到 3 倍
 读取文件分区数 = 总数据量 / 期望的分区大小（128MB~256MB）
 ```
 
@@ -2941,7 +2941,7 @@ Spark 生产调优是一个系统工程，核心调优方向可以从以下维�
 
 **内存层面**：合理配置 Executor 内存、Unified 内存比例、堆外内存，避免 OOM 和过度 GC。
 
-**并行度层面**：Shuffle 分区数应设置为总 Core 数的 2-3 倍，文件分区大小控制在 128MB-256MB。
+**并行度层面**：Shuffle 分区数应设置为当前任务分配的 Executor Core 数的 2-3 倍，文件分区大小控制在 128MB-256MB。
 
 **Shuffle 层面**：开启压缩、减少 Shuffle 数据量、使用 External Shuffle Service。
 
